@@ -1,0 +1,45 @@
+menu = {"E":{"ingredients":{"water":150,"cream":200,"coffee_powder":23},"price": 3},
+           "L":{"ingredients":{"water":330,"cream":400,"coffee_powder":45},"price": 3},
+           "C":{"ingredients":{"water":430,"cream":120,"coffee_powder":23},"price": 3},
+           "B":{"ingredients":{"water":340,"coffee_powder":55},"price":1},
+           "RE":{"ingredients":{"cream":23,"coffee_powder":65},"price":2.5}}
+#espresso latte cappuccino black red_eye
+total = 0
+stock = {"water":1000,"cream":1000,"coffee_powder":100}
+
+while True:
+    choice = input("e , l , c, b , re\n").upper().strip()
+    quarters = int(input("quarters ")) * .25
+    dime = int(input("dime ")) * .1
+    nickel = int(input("nickel ")) * .05
+
+    if choice == "O":
+        print("shutting down...")
+        exit()
+
+    elif choice == "R":
+        print(f"{stock} , profit : {total}")
+        continue
+
+    elif choice in menu:
+        coffee_work = True
+        for types,quantity in menu[choice]["ingredients"].items():
+            if stock.get(types,0) < quantity:
+                print(f"sorry we ran out of {types}")
+                coffee_work = False
+                break
+
+        if coffee_work:
+            customer_money = quarters + dime + nickel
+            if customer_money < menu[choice]["price"]:
+                print("not enough money")
+                exit()
+            elif customer_money > menu[choice]["price"]:
+                change = customer_money - menu[choice]["price"]
+                print(f"here's your {change}$")
+                print("here's ur shit\n")
+            for types, quantity in menu[choice]["ingredients"].items():
+                stock[types] -= quantity
+            total += menu[choice]["price"]
+    else:
+        print("invalid, try again")
